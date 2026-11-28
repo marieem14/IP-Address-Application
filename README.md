@@ -2,47 +2,73 @@
 
 ## 1. Présentation du projet
 
-IP Address Application est un projet réalisé dans le cadre du cours de réseaux informatiques et du programme Cisco.
+**IP Address Application** est une application développée en Python qui permet de récupérer et d'afficher les informations relatives à l'adresse IP publique de l'utilisateur.
 
-L'objectif est de développer une application en Python permettant de récupérer et d'afficher les informations relatives à l'adresse IP publique de l'utilisateur.
+L'application permet notamment de :
 
-L'application prend en considération les deux versions du protocole Internet : IPv4 et IPv6.
+- Récupérer l'adresse IPv4 publique.
+- Récupérer l'adresse IPv6 publique lorsque celle-ci est disponible.
+- Obtenir des informations géographiques associées à une adresse IP.
+- Afficher le pays, la ville et le fournisseur d'accès Internet (ISP).
+- Valider une adresse IP à l'aide du module Python `ipaddress`.
+
+Le projet propose deux modes d'utilisation :
+
+- Une interface en ligne de commande (CLI) lancée avec `main.py`.
+- Une interface Web développée avec Flask, HTML et CSS, lancée avec `app.py`.
 
 ## 2. Objectifs du projet
 
 Les principaux objectifs sont :
 
-- Récupérer l'adresse IPv4 publique.
-- Récupérer l'adresse IPv6 publique lorsqu'elle est disponible.
-- Vérifier la validité des adresses IP.
-- Obtenir des informations géographiques associées à une adresse IP.
-- Afficher les informations récupérées dans une application Python.
-- Utiliser la programmation orientée objet (POO).
-- Communiquer avec des API REST et traiter les données JSON.
-- Appliquer les principes du travail collaboratif avec Git et GitHub.
+- Comprendre le fonctionnement des adresses IPv4 et IPv6.
+- Utiliser des API REST pour récupérer des données à distance.
+- Manipuler les requêtes HTTP avec la bibliothèque `requests`.
+- Valider les adresses IP.
+- Organiser une application Python en plusieurs modules.
+- Utiliser Git et GitHub pour le travail collaboratif.
+- Développer une interface Web simple pour présenter les résultats.
 
-## 3. Technologies et outils utilisés
+## 3. Technologies utilisées
 
-| Technologie        | Utilisation                                |
-| ------------------ | ------------------------------------------ |
-| Python             | Développement de l'application             |
-| POO                | Organisation du programme avec des classes |
-| Requests           | Communication avec les API REST            |
-| JSON               | Traitement des réponses des API            |
-| ipaddress          | Validation des adresses IP                 |
-| Pytest             | Exécution des tests                        |
-| Git                | Gestion des versions                       |
-| GitHub             | Hébergement et collaboration               |
-| Visual Studio Code | Environnement de développement             |
+| Technologie   | Utilisation                           |
+| ------------- | ------------------------------------- |
+| Python        | Langage principal                     |
+| Flask         | Développement de l'interface Web      |
+| HTML          | Structure de la page Web              |
+| CSS           | Mise en forme de l'interface          |
+| Requests      | Envoi des requêtes HTTP               |
+| ipaddress     | Validation des adresses IP            |
+| Pytest        | Exécution des tests                   |
+| Git et GitHub | Gestion des versions et collaboration |
 
-## 4. APIs utilisées
+## 4. API utilisées
 
-Le projet utilise des services externes pour récupérer les informations IP.
+Le projet utilise les services suivants :
 
-- **ipify** : récupération des adresses IP publiques IPv4 et IPv6.
-- **IP-API** : récupération des informations de géolocalisation associées à une adresse IP, notamment le pays, la ville et le fournisseur Internet (ISP).
+### Récupération de l'adresse IPv4
 
-Les informations dépendent de la disponibilité des services API et de la connexion Internet.
+`https://api.ipify.org?format=json`
+
+Cette API permet de récupérer l'adresse IPv4 publique de l'utilisateur.
+
+### Récupération de l'adresse IPv6
+
+`https://api6.ipify.org?format=json`
+
+Cette API permet de récupérer l'adresse IPv6 publique lorsque la connexion Internet prend en charge IPv6.
+
+### Géolocalisation IP
+
+`http://ip-api.com/json/{ip}`
+
+Cette API permet d'obtenir des informations associées à une adresse IP, notamment :
+
+- Country : pays.
+- City : ville.
+- ISP : fournisseur d'accès Internet.
+
+La géolocalisation IP reste approximative et ne représente pas nécessairement l'adresse physique exacte de l'utilisateur.
 
 ## 5. Structure du projet
 
@@ -57,12 +83,17 @@ IP-Address-Application/
 │   ├── __init__.py
 │   └── api_client.py
 │
+├── templates/
+│   └── index.html
+│
+├── static/
+│   └── style.css
+│
 ├── application/
 │   ├── __init__.py
 │   └── ip_application.py
 │
 ├── utils/
-│   ├── __init__.py
 │   └── ip_validator.py
 │
 ├── tests/
@@ -70,88 +101,113 @@ IP-Address-Application/
 │   ├── test_ip_address.py
 │   └── test_ip_validator.py
 │
-├── main.py
-├── requirements.txt
 ├── .gitignore
-└── README.md
+├── app.py
+├── main.py
+├── README.md
+└── requirements.txt
 ```
 
-## 6. Organisation du travail
+### Description des principaux fichiers
 
-Le projet est réalisé par une équipe de trois membres :
+- `models/` : contient les classes utilisées pour représenter les adresses IP.
+- `services/` : contient la communication avec les API externes.
+- `application/` : contient la logique principale de l'application.
+- `utils/` : contient les fonctions utilitaires, notamment la validation IP.
+- `tests/` : contient les tests automatisés du projet.
+- `templates/` : contient les pages HTML de l'interface Web.
+- `static/` : contient les fichiers CSS.
+- `main.py` : point d'entrée de la version en ligne de commande.
+- `app.py` : point d'entrée de l'interface Web avec Flask.
+- `requirements.txt` : liste les bibliothèques nécessaires.
 
-- **Membre 1 :** développement de la classe IPAddress et des fonctions de validation des adresses IP.
-- **Membre 2 :** développement du client API pour récupérer les adresses IP et les informations de géolocalisation.
-- **Membre 3 :** Scrum Leader, organisation du dépôt GitHub, documentation, suivi des contributions et intégration des différents modules.
-
-Chaque membre travaille sur sa partie et les modifications sont regroupées dans la branche principale après vérification.
-
-## 7. Travail réalisé
-
-Les premières étapes du projet comprennent :
-
-- La création et l'organisation du dépôt GitHub.
-- La mise en place de l'accès collaboratif pour les membres.
-- Le clonage du dépôt dans l'environnement local.
-- La préparation de la structure du projet.
-- Le développement des modules de gestion des adresses IP et de communication avec les API.
-- La création des premiers tests.
-- La mise à jour de la documentation du projet.
-- La préparation du fichier des dépendances Python.
-
-## 8. Installation des dépendances
+## 6. Installation
 
 ### Prérequis
 
 - Python 3 installé.
 - Git installé.
-- Visual Studio Code recommandé.
+- Une connexion Internet.
 
-### Clonage du dépôt
+### Étape 1 : Cloner le projet
 
 ```bash
-git clone URL_DU_DEPOT
+git clone URL_DU_DEPOT_GITHUB
 ```
 
-Accéder au dossier :
+Remplacer `URL_DU_DEPOT_GITHUB` par l'adresse réelle du dépôt GitHub.
+
+### Étape 2 : Accéder au dossier
 
 ```bash
 cd IP-Address-Application
 ```
 
-### Installation des bibliothèques
+### Étape 3 : Installer les dépendances
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## 9. Exécution et tests
+## 7. Exécution de l'application
 
-Après l'intégration de tous les modules, l'application pourra être lancée avec :
+### Version en ligne de commande
 
 ```bash
 python main.py
 ```
 
-Pour exécuter les tests :
+Cette commande permet de lancer l'application dans le terminal.
+
+### Version Web
+
+```bash
+python app.py
+```
+
+Après le démarrage du serveur Flask, ouvrir le navigateur à l'adresse suivante :
+
+`http://127.0.0.1:5000`
+
+L'interface Web affiche :
+
+- L'adresse IPv4 publique.
+- L'adresse IPv6 publique si disponible.
+- Le pays.
+- La ville.
+- Le fournisseur d'accès Internet (ISP).
+
+Un bouton permet de rafraîchir les informations affichées.
+
+## 8. Exécution des tests
+
+Pour lancer les tests automatisés :
 
 ```bash
 python -m pytest -v
 ```
 
-## 10. Travail restant
+Cette commande exécute les tests présents dans le dossier `tests/` et affiche le résultat détaillé de chaque test.
 
-Les étapes à finaliser sont :
+## 9. Travail collaboratif
 
-- Vérifier la compatibilité entre les différents modules.
-- Finaliser l'intégration de la classe IPAddress et du client API.
-- Finaliser le programme principal.
-- Tester le fonctionnement global de l'application.
-- Corriger les erreurs éventuelles.
-- Vérifier la documentation et préparer la démonstration finale.
+Le projet a été réalisé en équipe à l'aide de Git et GitHub.
+
+La répartition des tâches est la suivante :
+
+- **Membre 1 :** développement des classes liées aux adresses IP et validation.
+- **Membre 2 :** développement du client API et récupération des informations IP.
+- **Membre 3 :** organisation du projet, suivi du travail collaboratif, documentation, intégration et tests de l'application.
+
+GitHub a été utilisé pour partager le code, suivre les modifications et intégrer le travail des différents membres à travers les commits et les Pull Requests.
+
+## 10. Remarques
+
+- Une connexion Internet est nécessaire pour communiquer avec les API.
+- L'adresse IPv6 peut ne pas être disponible selon la connexion de l'utilisateur.
+- Les informations de géolocalisation sont approximatives.
+- L'interface Flask est lancée localement et n'est pas automatiquement publiée sur Internet.
 
 ## 11. Conclusion
 
-Ce projet permet de mettre en pratique les connaissances en Python, en programmation orientée objet, en réseaux informatiques et en communication avec les API REST.
-
-Il permet également de développer les compétences en gestion de versions, en collaboration et en organisation d'un projet informatique.
+Ce projet nous a permis de mettre en pratique plusieurs notions étudiées en programmation et en réseaux informatiques. Il nous a également permis de découvrir l'utilisation des API REST, la validation des adresses IP, le développement d'une interface Web avec Flask et le travail collaboratif avec Git et GitHub.

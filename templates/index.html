@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP Address Application</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+  <header class="topbar">
+    <div class="brand">◎ IP<span>Explorer</span></div>
+    <span class="status"><i></i> Live lookup</span>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">NETWORK INFORMATION</p>
+    <h1>Discover your <span>IP address</span></h1>
+    <p class="subtitle">Your public network information, gathered in one place.</p>
+    <a class="refresh" href="/">↻ &nbsp; Refresh information</a>
+  </section>
+  <section class="grid">
+    <article class="card">
+      <div class="card-heading"><span class="symbol">4</span> PUBLIC IPv4</div>
+      <p class="value">{{ ipv4 }}</p><p class="hint">Your public IPv4 address</p>
+    </article>
+    <article class="card">
+      <div class="card-heading"><span class="symbol">6</span> PUBLIC IPv6</div>
+      <p class="value">{{ ipv6 }}</p><p class="hint">Your public IPv6 address</p>
+    </article>
+  </section>
+  <section class="details">
+    <div class="section-title"><div><p class="eyebrow">MORE DETAILS</p><h2>Connection information</h2></div><span class="globe">⌖</span></div>
+    <div class="detail-row"><span>Country</span><strong>{{ country }}</strong></div>
+    <div class="detail-row"><span>City</span><strong>{{ city }}</strong></div>
+    <div class="detail-row"><span>Internet provider (ISP)</span><strong>{{ isp }}</strong></div>
+  </section>
+  <footer><p>IP Address Application · Python, Flask & REST APIs</p><p class="disclaimer">Location information is approximate and depends on the geolocation API.</p></footer>
+</main>
+</body>
+</html>
